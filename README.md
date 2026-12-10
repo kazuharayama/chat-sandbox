@@ -24,6 +24,61 @@ flowchart LR
 
 公開 API は Laravel のみ（ローカル開発では Vite 経由）。Go/Rust/DB は Compose 内部ネットワークのみ。サービス間は HTTP/JSON と SSE。各 DB テーブルの書き込み責任は分離する。
 
+## チャット処理と進捗表示（現在の実装）
+
+```mermaid
+sequenceDiagram
+  actor U as ユーザー
+  participant UI as React / Vite
+  participant API as Laravel
+  participant GO as Go agent
+  participant R as Rust retrieval
+  participant PG as PostgreSQL / pgvector
+  participant M as Ollama / OpenAI互換
+  U->>UI: メッセージ送信
+  UI->>API: POST /chat/stream
+  API->>PG: セッションと履歴の取得
+  API->>GO: POST /run
+  opt RAG 有効
+    GO-->>API: step / retrieve
+    API-->>UI: 関連文書を検索
+    GO->>R: POST /search
+    R->>M: Embedding
+    R->>PG: ベクトル類似度検索
+    R-->>GO: 関連チャンク
+  end
+  GO-->>API: sources / step: answer
+  API-->>UI: 参照元・LLMで回答生成
+  GO->>M: chat completions / stream
+  loop 応答トークン
+    M-->>GO: delta
+    GO-->>API: token
+    API-->>UI: 回答テキスト
+  end
+  GO-->>API: done
+  API->>PG: 会話履歴保存
+  API-->>UI: done
+```
+
+現在は SSE の step イベントを React の ChatWindow でバッジとして表示する。検索と回答生成の開始を通知する方式で、完了チェックや進捗率・所要時間、履歴へのステップ永続化は未実装。内部推論の逐語表示ではない。エラー時は成功扱いしない。
+
+### 将来のエージェント制御（未実装）
+
+```mermaid
+flowchart TD
+  Q[質問受信] --> S[Supervisor / ルーティング]
+  S --> P[検索計画]
+  P --> R[ツール・RAG検索]
+  R --> E{取得結果の評価}
+  E -->|十分| A[回答生成]
+  E -->|不足・上限内| P
+  E -->|上限到達| F[不足を明示]
+  A --> V[参照元・回答表示]
+  F --> V
+```
+
+将来は各ステップの開始・完了・失敗、反復回数を SSE で表示できる設計とする。ADK Go の採否はローカル LLM 互換性の検証後に決める。
+
 ## 導入（Linux / macOS / Windows WSL2）
 
 Git、Docker Engine または Docker Desktop、Compose v2、curl、bash が必要。CPU を既定とする。GPU 不要だが初回イメージ取得・モデル取得の容量と時間に注意。空き容量を確認してから実行。旧版と同時に起動すると 5174 が競合するので片方を止める。
