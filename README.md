@@ -98,4 +98,4 @@ cd ../../frontend && npm ci && npm run build
 
 上記はユーザー環境で実行する手順で、今回の実行結果は未取得。依存 lockfile (Composer / Cargo) の生成・コミットも未完了。既存のスモークは旧版用。新版は polyglot/smoke.sh。スモークは実際に会話を作成する。
 
-AI 開発ルール: [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、[Copilot](.github/copilot-instructions.md)。製品要件 [PRD](docs/PRD.md)、未完了 [TODO](docs/TODO.md)。旧設計・機能一覧は移行前の参照資料。
+AI 開発ルール（共通の正本）: [AGENTS.md](AGENTS.md)。ツール別入口: [Claude Code](CLAUDE.md)、[Gemini CLI](GEMINI.md)、[GitHub Copilot](.github/copilot-instructions.md)、[Cursor](.cursor/rules/project.mdc)。[端末間引き継ぎ・再開手順](docs/AI-HANDOFF.md) を参照。製品要件 [PRD](docs/PRD.md)、未完了 [TODO](docs/TODO.md)。旧設計・機能一覧は移行前の参照資料。

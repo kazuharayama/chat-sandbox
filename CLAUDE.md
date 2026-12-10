@@ -1,6 +1,6 @@
 # Chat Sandbox — Claude Code
 
-共通の開発指示は [AGENTS.md](AGENTS.md) を最初に読むこと。README.md は新版の起動・設計・対応状況、docs/TODO.md は優先順位の正本。
+共通の開発指示は [AGENTS.md](AGENTS.md) を最初に読むこと。README.md は新版の起動・設計・対応状況、docs/TODO.md は優先順位の正本。端末間再開時は docs/AI-HANDOFF.md を読む。
 
 @AGENTS.md
 
