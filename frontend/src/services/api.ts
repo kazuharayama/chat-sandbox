@@ -49,7 +49,7 @@ class ApiService {
   private getToken: (() => Promise<string | null>) | null = null;
 
   constructor() {
-    this.baseUrl = 'http://localhost:8000';
+    this.baseUrl = import.meta.env.VITE_POLYGLOT === 'true' ? '/api' : 'http://localhost:8000';
   }
 
   /** Set token provider for MSAL auth */
@@ -116,6 +116,7 @@ class ApiService {
 
     const decoder = new TextDecoder();
     let buffer = '';
+    let completed = false;
 
     try {
       while (true) {
@@ -138,11 +139,15 @@ class ApiService {
             callbacks.onSession?.(data.session_id);
           } else if (data.type === 'step') {
             callbacks.onStep?.(data.step, data.detail);
+          } else if (data.type === 'error') {
+            throw new Error(data.detail || 'Agent error');
           } else if (data.type === 'done') {
+            completed = true;
             callbacks.onDone();
           }
         }
       }
+      if (!completed) throw new Error('Stream ended before completion');
     } catch (error) {
       callbacks.onError(error instanceof Error ? error : new Error('Stream error'));
     }

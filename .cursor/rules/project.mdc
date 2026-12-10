@@ -1,0 +1,8 @@
+---
+description: Chat Sandbox repository architecture and safe development workflow
+alwaysApply: true
+---
+
+Read AGENTS.md first and follow its shared rules. Read README.md, docs/PRD.md, docs/TODO.md and docs/AI-HANDOFF.md as needed.
+
+Keep the Laravel public API, Rust retrieval and Go orchestration boundaries. Preserve React API/SSE compatibility and keep the legacy Python stack separate. Do not expose the unauthenticated local stack or perform destructive operations without approval. Report actual test outcomes, including failures and skipped checks.
