@@ -10,13 +10,14 @@ import { useMsal } from '@azure/msal-react'
 import { useAuthSetup } from './auth/useAuthSetup'
 import { MessageSquare, FileText, Settings, Activity, FlaskConical, LogOut, LayoutList } from 'lucide-react'
 
+const polyglot = import.meta.env.VITE_POLYGLOT === 'true';
 const tabs = [
   { path: '/', icon: <MessageSquare className="w-4 h-4" />, label: 'チャット' },
   { path: '/documents', icon: <FileText className="w-4 h-4" />, label: 'ドキュメント' },
   { path: '/tasks', icon: <LayoutList className="w-4 h-4" />, label: 'タスク' },
   { path: '/context-lab', icon: <FlaskConical className="w-4 h-4" />, label: 'Context Lab' },
   { path: '/admin', icon: <Settings className="w-4 h-4" />, label: '管理' },
-]
+].filter(tab => !polyglot || !['/admin','/context-lab'].includes(tab.path))
 
 function UserMenu() {
   const { instance, accounts } = useMsal();
@@ -48,7 +49,7 @@ function App() {
             <NavLink to="/" className="text-lg font-semibold text-gray-900 hover:text-gray-700 transition-colors">
               Chat AI
             </NavLink>
-            <a
+            {!polyglot && <a
               href="http://localhost:3000"
               target="_blank"
               rel="noopener noreferrer"
@@ -57,7 +58,7 @@ function App() {
             >
               <Activity className="w-3.5 h-3.5" />
               Langfuse
-            </a>
+            </a>}
           </div>
           <div className="flex items-center gap-3">
             <nav className="flex items-center gap-1 bg-gray-100 rounded-full p-1">
@@ -88,8 +89,8 @@ function App() {
             <Route path="/" element={<Chat />} />
             <Route path="/documents" element={<Documents />} />
             <Route path="/tasks" element={<Tasks />} />
-          <Route path="/context-lab" element={<ContextLab />} />
-            <Route path="/admin" element={<Admin />} />
+          {!polyglot && <Route path="/context-lab" element={<ContextLab />} />}
+            {!polyglot && <Route path="/admin" element={<Admin />} />}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

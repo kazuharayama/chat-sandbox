@@ -1,5 +1,11 @@
 # PRD: 汎用マルチエージェントRAG基盤
 
+## 0. 2026-12-10 技術移行の決定（以下の旧版設計より優先）
+
+既存チャット、RAG、Vision、音声、管理、Context Lab、タスク、認証、監視の製品要件は維持する。React UI は継続。アプリ本体を Laravel（API・認証・CRUD）、Rust/Axum（文書・検索・Embedding）、Go（LLM・SSE・マルチエージェント制御）に移行。Python/FastAPI/LangChain/LangGraph は旧版として残し、独立推論基盤の言語は制約しない。ADK Go はローカル LLM と既存エージェントの契約を検証後に採否を決める。PostgreSQL/pgvector、Docker Compose を維持し、Redis/Langfuse/Azure は段階移行。
+
+新構成・導入・実装状況の正本は [README](../README.md)。下記は旧版の要件・設計・進捗（互換性の参照資料）。新版の完了状況ではない。
+
 ## 1. 概要
 
 cmos-maintenance-appのバックエンド構成問題を踏まえ、ベストプラクティスで再構築する汎用マルチエージェント基盤。

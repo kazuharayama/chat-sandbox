@@ -1,5 +1,17 @@
 # TODO
 
+## 新版移行（2026-12-10、最優先）
+
+- [ ] 別 PC で README の CPU 起動手順、Docker build、モデル取得、polyglot/smoke.sh を実行して実測結果を残す。Go/Rust/React/PHP のビルド・単体テスト、Compose config を確認。Composer/Cargo の lockfile を生成し固定。
+- [ ] RAG 文書登録→検索→削除、履歴復元、カンバン、失敗/中断 SSE の統合テスト。embedding 次元変更、同時チャット、文書登録の長時間処理、バックプレッシャーを検証。
+- [ ] Go Agentic RAG: Supervisor、Plan/Retrieve/Evaluate/Answer、反復上限・タイムアウト・Tool Calling・承認境界。Google ADK Go の Ollama/OpenAI 互換接続を PoC で確認して採否を記録。
+- [ ] Laravel Entra ID JWT/グループ検証とユーザー分離。公開前必須。DB の既存履歴/設定・文書移行を非破壊で設計。
+- [ ] 管理 API・プロンプト版管理・モデル設定、Context Lab、PDF/画像/CLIP/Vision、STT/TTS、Azure Blob、Langfuse、Redis/ジョブ、Terraform の段階移行。旧 UI の未対応項目を整理。
+- [ ] AI 向け共通ルールと README を実装に整合させる。
+
+以下は旧 Python 版の残タスク。新版で完了したと扱わない。
+
+
 端末横断の残タスク。**ここには「未完了」だけ書く**。終わったら消す。
 詳細な経緯は `git log` と `docs/reviews/` を参照。
 実行環境・承認が必要な操作は `CLAUDE.md` の冒頭「実行環境」を参照（**このマシンに GPU は無い**）。

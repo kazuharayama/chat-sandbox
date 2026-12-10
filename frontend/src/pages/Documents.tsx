@@ -111,10 +111,10 @@ export default function Documents() {
               className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm text-sm"
             >
               <option value="text">テキスト (.txt)</option>
-              <option value="pdf">PDF (.pdf)</option>
+              {import.meta.env.VITE_POLYGLOT !== "true" && <option value="pdf">PDF (.pdf)</option>}
               <option value="markdown">Markdown (.md)</option>
               <option value="csv">CSV (.csv)</option>
-              <option value="image">画像 (.png, .jpg, .gif)</option>
+              {import.meta.env.VITE_POLYGLOT !== "true" && <option value="image">画像 (.png, .jpg, .gif)</option>}
             </select>
           </div>
           
