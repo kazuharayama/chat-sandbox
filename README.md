@@ -1,6 +1,6 @@
 # Chat Sandbox — Laravel / Rust / Go 移行版
 
-既存の React UI を維持し、Python/FastAPI バックエンドを段階的に置換するローカル RAG チャット。**このブランチは初期移行版（MVP）であり、旧版と完全互換ではありません。Docker 実機での検証は未実施です。**
+既存の React UI を維持し、Python/FastAPI バックエンドを Laravel / Rust / Go に置き換えたローカル RAG チャット。**初期移行版（MVP）であり、旧版の機能はまだ全部は戻っていません。Docker 実機での検証は未実施です。** 旧版の Python/FastAPI 版は 2026-12-14 に削除した。必要なら git 履歴（コミット c38eb07）を見る。
 
 ## 設計
 
@@ -81,10 +81,10 @@ flowchart TD
 
 ## 導入（Linux / macOS / Windows WSL2）
 
-Git、Docker Engine または Docker Desktop、Compose v2、curl、bash が必要。CPU を既定とする。GPU 不要だが初回イメージ取得・モデル取得の容量と時間に注意。空き容量を確認してから実行。旧版と同時に起動すると 5174 が競合するので片方を止める。
+Git、Docker Engine または Docker Desktop、Compose v2、curl、bash が必要。CPU を既定とする。GPU 不要だが初回イメージ取得・モデル取得の容量と時間に注意。空き容量を確認してから実行。
 
 ```bash
-git clone -b docs/laravel-rust-go-architecture https://github.com/kazuharayama/chat-sandbox.git
+git clone https://github.com/kazuharayama/chat-sandbox.git
 cd chat-sandbox
 df -h
 docker compose -p chat-polyglot -f compose.polyglot.yml up -d --build
@@ -100,7 +100,7 @@ docker compose -p chat-polyglot -f compose.polyglot.yml logs --tail=100 api agen
 docker compose -p chat-polyglot -f compose.polyglot.yml down
 ```
 
-down はデータを保持する。**down -v は実行しない。** 旧版 DB とは別ボリュームで、履歴・文書の自動移行は行わない。既存データを上書きしない。DB 初期化 SQL は新規ボリュームでのみ実行されるため、後続の変更はマイグレーションを用意すること。
+down はデータを保持する。**down -v は実行しない。** 旧版の DB の履歴・文書の自動移行は行わない。既存データを上書きしない。DB 初期化 SQL は新規ボリュームでのみ実行されるため、後続の変更はマイグレーションを用意すること。
 
 ### RTX 3090 など NVIDIA GPU の PC
 
@@ -141,7 +141,7 @@ Embedding のモデル・次元変更時は文書を再登録する。同名モ�
 | Supervisor / Agentic RAG / ADK Go | 未移行（現状は検索→回答の固定フロー） |
 | Redis、Terraform 新構成 | 未移行 |
 
-本版は **単一ユーザー・localhost 専用**。認証未実装、開発用 DB パスワードと APP_KEY を使用するので LAN・本番公開禁止。文書は DB にチャンクとして保存（元ファイル・Azure Blob は未移行）。SSE 中断時に途中応答は保存しない。旧版は従来の docker-compose.yml を使う。
+本版は **単一ユーザー・localhost 専用**。認証未実装、開発用 DB パスワードと APP_KEY を使用するので LAN・本番公開禁止。文書は DB にチャンクとして保存（元ファイル・Azure Blob は未移行）。SSE 中断時に途中応答は保存しない。
 
 ## 開発ロードマップ
 
@@ -155,6 +155,6 @@ cd ../retrieval && cargo test
 cd ../../frontend && npm ci && npm run build
 ```
 
-上記はユーザー環境で実行する手順で、今回の実行結果は未取得。依存 lockfile (Composer / Cargo) の生成・コミットも未完了。既存のスモークは旧版用。新版は polyglot/smoke.sh。スモークは実際に会話を作成する。
+上記はユーザー環境で実行する手順で、今回の実行結果は未取得。依存 lockfile (Composer / Cargo) の生成・コミットも未完了。スモークは polyglot/smoke.sh。スモークは実際に会話を作成する。
 
-AI 開発ルール（共通の正本）: [AGENTS.md](AGENTS.md)。ツール別入口: [Claude Code](CLAUDE.md)、[Gemini CLI](GEMINI.md)、[GitHub Copilot](.github/copilot-instructions.md)、[Cursor](.cursor/rules/project.mdc)。[端末間引き継ぎ・再開手順](docs/AI-HANDOFF.md) を参照。製品要件 [PRD](docs/PRD.md)、未完了 [TODO](docs/TODO.md)。旧設計・機能一覧は移行前の参照資料。
+AI 開発ルール（共通の正本）: [AGENTS.md](AGENTS.md)。ツール別入口: [Claude Code](CLAUDE.md)、[Gemini CLI](GEMINI.md)、[GitHub Copilot](.github/copilot-instructions.md)、[Cursor](.cursor/rules/project.mdc)。[端末間引き継ぎ・再開手順](docs/AI-HANDOFF.md) を参照。製品要件 [PRD](docs/PRD.md)、未完了 [TODO](docs/TODO.md)。旧版の設計・機能一覧は git 履歴（c38eb07）にある。

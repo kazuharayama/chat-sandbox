@@ -7,7 +7,7 @@
 1. ルートの AGENTS.md を読む。個別ツール向けファイルはこの共通ルールへの入口。
 2. README.md で現在の起動方法・実装済み範囲、docs/PRD.md で目標仕様、docs/TODO.md で残作業を確認。
 3. git status --short、git branch --show-current、git log -5 --oneline を確認。未コミットの変更は他者の作業として保護し、勝手に reset / stash / checkout しない。
-4. Compose 構成、環境変数、コード、テストを実際に読む。旧版の設計資料を新版の実装済み機能と誤認しない。
+4. Compose 構成、環境変数、コード、テストを実際に読む。docs/PRD.md の旧版の設計を新版の実装済み機能と誤認しない。
 5. OS・CPU/GPU・Docker・空き容量を確認。別 PC と同じ環境であると仮定しない。秘密情報は表示・記録しない。
 
 ## 2. ソースの探し方
@@ -21,7 +21,7 @@
 | DB | polyglot/schema.sql |
 | コンテナ | compose.polyglot.yml、compose.polyglot.gpu.yml |
 | 新版の疎通 | polyglot/smoke.sh |
-| 旧版の参照 | backend/、docker-compose.yml、docs/feature-catalog.md |
+| 旧版の参照 | git 履歴のコミット c38eb07（backend/、docker-compose.yml、docs/feature-catalog.md など。2026-12-14 に削除） |
 
 パス・API・環境変数は変更され得るので、作業開始時に実物を確認する。
 
